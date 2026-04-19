@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | B.Tech Student</title>
+    <style>
+        /* --- CSS (The Design) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.5rem; color: #3498db; }
+
+        /* General Sections */
+        section { padding: 80px 20px; max-width: 1000px; margin: auto; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; color: #2c3e50; }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover { transform: translateY(-10px); }
+
+        /* Contact Form */
+        form { display: flex; flex-direction: column; gap: 15px; background: white; padding: 30px; border-radius: 10px; }
+        input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; }
+        button { 
+            padding: 12px; 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1rem;
+        }
+        button:hover { background: #2980b9; }
+
+        footer { text-align: center; padding: 20px; background: #2c3e50; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">B.Tech Engineer</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Hi, I'm Deeptanu!</h1>
+        <p>1st Year B.Tech Student & Aspiring Developer</p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am a passionate engineering student currently exploring the world of Web Development. I've spent the last 6 days mastering HTML, CSS, and JavaScript. I love solving problems and building things that live on the internet.</p>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card"><h3>HTML5</h3><p>Structuring the Web</p></div>
+            <div class="skill-card"><h3>CSS3</h3><p>Modern Styling & Layouts</p></div>
+            <div class="skill-card"><h3>JavaScript</h3><p>Interactive Logic</p></div>
+            <div class="skill-card"><h3>C++</h3><p>Problem Solving</p></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="formStatus" style="text-align: center; margin-top: 10px;"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 [Your Name]. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Simple form submission logic
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('formStatus');
+            status.innerText = "Thank you! I'll get back to you soon.";
+            status.style.color = "green";
+            this.reset(); // Clears the form
+        });
+
+        // Dynamic Greeting based on time
+        window.onload = function() {
+            const hour = new Date().getHours();
+            let greeting;
+            if (hour < 12) greeting = "Good Morning!";
+            else if (hour < 18) greeting = "Good Afternoon!";
+            else greeting = "Good Evening!";
+            console.log(greeting + " Welcome to my portfolio.");
+        };
+    </script>
+
+</body>
+</html>
